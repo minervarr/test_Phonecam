@@ -14,7 +14,7 @@ SRC_DIR="${PHONECAM_SRC:-$(cd "$(dirname "$0")/../../src_Phonecam" && pwd)}"
 cd "$SRC_DIR"
 
 VK_URL="https://github.com/minervarr/src_VkCanvasLbLaw.git"
-VK_PIN="d90c43f42bbea6a812e227918cd7e864c7535d3e"
+VK_PIN="64955b626e329f7110424cd56d67ff94d1b2511a"
 
 FONTS_URL="https://github.com/minervarr/assets-fonts.git"
 FONTS_PIN="0bb1f804edfad37594de5cab2de0d36a7c85f8ef"
@@ -53,8 +53,8 @@ actual_fonts=$(git -C assets/fonts rev-parse HEAD)
 [[ "$actual_vk"    == "$VK_PIN"    ]] || die "vk_canvas pin mismatch: $actual_vk"
 [[ "$actual_fonts" == "$FONTS_PIN" ]] || die "fonts pin mismatch: $actual_fonts"
 
-[[ -f framework/vk_canvas/first_party/vulkan_font_engine/CMakeLists.txt ]] || \
-    die "nested vulkan_font_engine submodule is missing; run git submodule update --init --recursive"
+[[ -f framework/vk_canvas/src_VulkanFontEngine/CMakeLists.txt ]] || \
+    die "nested src_VulkanFontEngine submodule is missing; run git submodule update --init --recursive"
 
 mkdir -p third_party/nlohmann
 if [[ ! -s "$JSON_PATH" ]]; then

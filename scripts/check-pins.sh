@@ -5,9 +5,9 @@ set -euo pipefail
 SRC_DIR="${PHONECAM_SRC:-$(cd "$(dirname "$0")/../../src_Phonecam" && pwd)}"
 cd "$SRC_DIR"
 
-VK_PIN="d90c43f42bbea6a812e227918cd7e864c7535d3e"
+VK_PIN="64955b626e329f7110424cd56d67ff94d1b2511a"
 FONTS_PIN="0bb1f804edfad37594de5cab2de0d36a7c85f8ef"
-CAMERA_PIN="bd1b85b957512685a85780f8464219d65e93ad63"
+CAMERA_PIN="21b1b15f9fd9009edc5460d13f36fb3d38f559a6"
 JSON_PATH="third_party/nlohmann/json.hpp"
 
 fail=0
@@ -48,10 +48,10 @@ else
     fail=1
 fi
 
-if [[ -d framework/vk_canvas/first_party/vulkan_font_engine ]]; then
-    printf 'ok       nested vulkan_font_engine present\n'
+if [[ -d framework/vk_canvas/src_VulkanFontEngine ]]; then
+    printf 'ok       nested src_VulkanFontEngine present\n'
 else
-    printf 'MISSING  nested vulkan_font_engine (run git submodule update --init --recursive)\n'
+    printf 'MISSING  nested src_VulkanFontEngine (run git submodule update --init --recursive)\n'
     fail=1
 fi
 
