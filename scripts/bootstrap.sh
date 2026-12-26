@@ -10,7 +10,8 @@
 #
 # See docs/BOOTSTRAP.md for the reasoning and the full first-build sequence.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+SRC_DIR="${PHONECAM_SRC:-$(cd "$(dirname "$0")/../../src_Phonecam" && pwd)}"
+cd "$SRC_DIR"
 
 VK_URL="https://github.com/minervarr/src_VkCanvasLbLaw.git"
 VK_PIN="d90c43f42bbea6a812e227918cd7e864c7535d3e"
@@ -52,7 +53,7 @@ actual_fonts=$(git -C assets/fonts rev-parse HEAD)
 [[ "$actual_vk"    == "$VK_PIN"    ]] || die "vk_canvas pin mismatch: $actual_vk"
 [[ "$actual_fonts" == "$FONTS_PIN" ]] || die "fonts pin mismatch: $actual_fonts"
 
-[[ -f framework/vk_canvas/first_party/vulkan_font_engine/core/CMakeLists.txt ]] || \
+[[ -f framework/vk_canvas/first_party/vulkan_font_engine/CMakeLists.txt ]] || \
     die "nested vulkan_font_engine submodule is missing; run git submodule update --init --recursive"
 
 mkdir -p third_party/nlohmann
@@ -73,5 +74,5 @@ printf '  fonts     : %s\n' "$(git -C assets/fonts rev-parse HEAD)"
 printf '  json      : %s\n' "$(sha256sum "$JSON_PATH" | awk '{print $1}')"
 
 printf '\nbootstrap: OK. Next: read docs/BOOTSTRAP.md sections 4 (desktop) and 7 (Android).\n'
-printf 'bootstrap: camera_without_blood is optional/post-v1 and was not initialized.\n'
+printf 'bootstrap: src_ProCamera is optional/post-v1 and was not initialized.\n'
 printf 'bootstrap: do not commit build output; review git status first.\n'

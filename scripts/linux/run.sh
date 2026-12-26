@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Desktop Linux run helper. Reuses the build tree from scripts/linux/build.sh.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+SRC_DIR="${PHONECAM_SRC:-$(cd "$(dirname "$0")/../../../src_Phonecam" && pwd)}"
+cd "$SRC_DIR"
 
 BUILD_DIR=${BUILD_DIR:-build/linux_debug}
 BIN="$BUILD_DIR/gui/phonecam-desktop"

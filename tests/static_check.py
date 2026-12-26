@@ -16,6 +16,11 @@ for f in ["prototype/phone-cam-gui"]:
 gm = (src / ".gitmodules").read_text()
 if "https://github.com/minervarr/src_ProCamera.git" not in gm:
     bad.append(".gitmodules: src_ProCamera url missing")
+if "libs/src_ProCamera" not in gm:
+    bad.append(".gitmodules: submodule folder must be named like its repo (libs/src_ProCamera)")
+for forbidden in ("scripts", "android", "packaging"):
+    if (src / forbidden).exists():
+        bad.append(f"src_Phonecam must not contain {forbidden}/ (platform content)")
 if "audio_engine" in gm:
     bad.append(".gitmodules: an engine must not be nested here")
 

@@ -14,7 +14,7 @@ set(CPD_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Phonecam" CACHE PATH
     "Path of the CameraPhoneDesktop documentation repository (doc_Phonecam)")
 get_filename_component(CPD_SRC_DIR "${CPD_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(CPD_DOC_DIR "${CPD_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${CPD_SRC_DIR}/scripts/bootstrap.sh")
+if(NOT EXISTS "${CPD_SRC_DIR}/.gitmodules")
   message(FATAL_ERROR
     "test_Phonecam: the program (src_Phonecam) was not found at '${CPD_SRC_DIR}'.\n"
     "Clone/place src_Phonecam next to test_Phonecam, or pass -DCPD_SRC_DIR=/path/to/src_Phonecam.")
@@ -28,11 +28,12 @@ find_program(BASH_EXECUTABLE bash REQUIRED)
 enable_testing()
 
 # bash -n of every shell script (the originals had no test; same check used for the baseline)
+# The scripts live in THIS repository (src_Phonecam must not hold build/run scripts).
 set(_sh scripts/bootstrap.sh scripts/check-pins.sh scripts/linux/build.sh scripts/linux/run.sh
         scripts/android/build.sh)
 foreach(s ${_sh})
   string(MAKE_C_IDENTIFIER "${s}" _id)
-  add_test(NAME cpd_bash_syntax_${_id} COMMAND ${BASH_EXECUTABLE} -n "${CPD_SRC_DIR}/${s}")
+  add_test(NAME cpd_bash_syntax_${_id} COMMAND ${BASH_EXECUTABLE} -n "${CMAKE_CURRENT_SOURCE_DIR}/${s}")
 endforeach()
 
 # The prototype lives in this repository (prototype/): it is not a product.
@@ -44,9 +45,10 @@ add_test(NAME cpd_static_check
 # If a CMakeLists.txt appears in src_, this test is the reminder to replace it with real tests.
 if(NOT EXISTS "${CPD_SRC_DIR}/CMakeLists.txt")
   add_test(NAME cpd_build_script_reports_missing_cmakelists
-           COMMAND ${BASH_EXECUTABLE} "${CPD_SRC_DIR}/scripts/linux/build.sh" --debug)
+           COMMAND ${BASH_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/scripts/linux/build.sh" --debug)
   set_tests_properties(cpd_build_script_reports_missing_cmakelists PROPERTIES
-      PASS_REGULAR_EXPRESSION "CMakeLists.txt is missing")
+      PASS_REGULAR_EXPRESSION "CMakeLists.txt is missing"
+      ENVIRONMENT "PHONECAM_SRC=${CPD_SRC_DIR}")
 endif()
 
 # Behavior of prototype/phone-cam: --help and the argument validation paths (no hardware needed).
