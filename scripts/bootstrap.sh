@@ -13,7 +13,7 @@ set -euo pipefail
 SRC_DIR="${PHONECAM_SRC:-$(cd "$(dirname "$0")/../../src_Phonecam" && pwd)}"
 cd "$SRC_DIR"
 
-VK_URL="https://github.com/minervarr/src_VkCanvasLbLaw.git"
+VK_URL="https://github.com/minervarr/src_VulkanCanvas.git"
 VK_PIN="64955b626e329f7110424cd56d67ff94d1b2511a"
 
 FONTS_URL="https://github.com/minervarr/assets-fonts.git"
